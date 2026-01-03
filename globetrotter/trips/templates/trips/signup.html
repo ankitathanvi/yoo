@@ -1,0 +1,250 @@
+{% extends 'trips/base.html' %}
+{% block title %}Signup - GlobeTrotter{% endblock %}
+{% block content %}
+<style>
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1464822759844-d150f39ac1ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+.signup-container {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.signup-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #16a34a, #15803d, #16a34a);
+    opacity: 0.8;
+}
+
+.signup-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+}
+
+/* Mountain-themed form styling */
+.signup-container input[type="text"],
+.signup-container input[type="email"],
+.signup-container input[type="password"] {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    transition: all 0.3s ease;
+}
+
+.signup-container input[type="text"]:focus,
+.signup-container input[type="email"]:focus,
+.signup-container input[type="password"]:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    background: rgba(255, 255, 255, 1);
+}
+
+.signup-container button[type="submit"] {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.signup-container button[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.signup-container button[type="submit"]:hover::before {
+    left: 100%;
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+    .max-w-md {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .text-3xl {
+        font-size: 1.5rem;
+    }
+    
+    .text-4xl {
+        font-size: 2rem;
+    }
+}
+
+/* Loading state for button */
+.signup-container button[type="submit"]:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.signup-container button[type="submit"]:disabled::before {
+    display: none;
+}
+</style>
+<div class="max-w-md mx-auto bg-white p-8 rounded-xl shadow-2xl border border-gray-200 signup-container animate__animated animate__fadeInUp">
+    <div class="text-center mb-6">
+        <i class="fas fa-mountain text-4xl text-green-600 mb-2"></i>
+        <h2 class="text-3xl font-bold text-gray-800">Join GlobeTrotter</h2>
+        <p class="text-gray-600">Create your account to start planning</p>
+    </div>
+    <form method="post" class="space-y-4" onsubmit="showLoading(this)">
+        {% csrf_token %}
+        {% if form.errors %}
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                <ul>
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        <div>
+            <label class="block text-gray-700 font-medium mb-1">Username</label>
+            {{ form.username }}
+        </div>
+        <div>
+            <label class="block text-gray-700 font-medium mb-1">Email</label>
+            {{ form.email }}
+        </div>
+        <div>
+            <label class="block text-gray-700 font-medium mb-1">Password</label>
+            <div class="relative">
+                {{ form.password1 }}
+                <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center" onclick="togglePassword('id_password1')">
+                    <i id="eye-icon-password1" class="fas fa-eye text-gray-400 hover:text-gray-600"></i>
+                </button>
+            </div>
+            <div id="password-strength" class="mt-2">
+                <div class="flex space-x-1">
+                    <div id="strength-1" class="h-1 w-1/4 bg-gray-200 rounded"></div>
+                    <div id="strength-2" class="h-1 w-1/4 bg-gray-200 rounded"></div>
+                    <div id="strength-3" class="h-1 w-1/4 bg-gray-200 rounded"></div>
+                    <div id="strength-4" class="h-1 w-1/4 bg-gray-200 rounded"></div>
+                </div>
+                <p id="strength-text" class="text-xs text-gray-500 mt-1">Password strength</p>
+            </div>
+        </div>
+        <div>
+            <label class="block text-gray-700 font-medium mb-1">Confirm Password</label>
+            <div class="relative">
+                {{ form.password2 }}
+                <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center" onclick="togglePassword('id_password2')">
+                    <i id="eye-icon-password2" class="fas fa-eye text-gray-400 hover:text-gray-600"></i>
+                </button>
+            </div>
+            <div id="password-match" class="mt-1 text-xs text-red-500 hidden">
+                Passwords do not match
+            </div>
+        </div>
+        <div class="flex items-center">
+            <input type="checkbox" id="terms" name="terms" class="mr-2 rounded border-gray-300 text-green-600 focus:ring-green-500" required>
+            <label for="terms" class="text-sm text-gray-600">
+                I agree to the <a href="#" class="text-green-600 hover:text-green-800">Terms and Conditions</a>
+            </label>
+        </div>
+        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 transform hover:scale-105">
+            <i class="fas fa-user-plus mr-2"></i>Sign Up
+        </button>
+    </form>
+    <p class="mt-6 text-center text-gray-600">
+        Already have an account? 
+        <a href="{% url 'login' %}" class="text-green-600 hover:text-green-800 font-medium">Log in here</a>
+    </p>
+</div>
+<script>
+function togglePassword(fieldId) {
+    const field = document.getElementById(fieldId);
+    const icon = document.getElementById('eye-icon-' + fieldId.split('_').pop());
+    if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        field.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const password1 = document.getElementById('id_password1');
+    const password2 = document.getElementById('id_password2');
+    const strengthBars = ['strength-1', 'strength-2', 'strength-3', 'strength-4'];
+    const strengthText = document.getElementById('strength-text');
+    const matchText = document.getElementById('password-match');
+
+    function checkPasswordStrength(password) {
+        let strength = 0;
+        if (password.length >= 8) strength++;
+        if (/[a-z]/.test(password)) strength++;
+        if (/[A-Z]/.test(password)) strength++;
+        if (/[0-9]/.test(password)) strength++;
+        if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+        strengthBars.forEach((bar, index) => {
+            const element = document.getElementById(bar);
+            if (index < strength) {
+                element.className = 'h-1 w-1/4 rounded ' + 
+                    (strength <= 2 ? 'bg-red-400' : strength <= 3 ? 'bg-yellow-400' : 'bg-green-400');
+            } else {
+                element.className = 'h-1 w-1/4 bg-gray-200 rounded';
+            }
+        });
+
+        const texts = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+        strengthText.textContent = texts[Math.min(strength, 4)];
+        strengthText.className = 'text-xs mt-1 ' + 
+            (strength <= 2 ? 'text-red-500' : strength <= 3 ? 'text-yellow-500' : 'text-green-500');
+    }
+
+    function checkPasswordMatch() {
+        if (password2.value && password1.value !== password2.value) {
+            matchText.classList.remove('hidden');
+        } else {
+            matchText.classList.add('hidden');
+        }
+    }
+
+    password1.addEventListener('input', function() {
+        checkPasswordStrength(this.value);
+        checkPasswordMatch();
+    });
+
+    password2.addEventListener('input', checkPasswordMatch);
+});
+
+function showLoading(form) {
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating account...';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,272 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#content-main {
+    max-width: 400px !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+}
+
+.login-container {
+    backdrop-filter: blur(15px) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 15px !important;
+    padding: 40px !important;
+}
+
+.login-container::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, #3b82f6, #1e40af, #3b82f6) !important;
+    opacity: 0.8 !important;
+}
+
+.login-container::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent) !important;
+}
+
+.admin-password-container {
+    position: relative !important;
+}
+
+.admin-password-toggle {
+    position: absolute !important;
+    right: 10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    background: none !important;
+    border: none !important;
+    color: #666 !important;
+    cursor: pointer !important;
+    padding: 5px !important;
+    font-size: 14px !important;
+}
+
+.admin-password-toggle:hover {
+    color: #333 !important;
+}
+
+.admin-password-toggle:focus {
+    outline: 2px solid #007bff !important;
+    outline-offset: 2px !important;
+}
+
+.form-row {
+    margin-bottom: 20px !important;
+}
+
+.form-row label {
+    display: block !important;
+    margin-bottom: 5px !important;
+    font-weight: 500 !important;
+    color: #374151 !important;
+}
+
+.form-row input[type="text"],
+.form-row input[type="password"] {
+    width: 100% !important;
+    padding: 12px 40px 12px 12px !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    transition: border-color 0.3s, box-shadow 0.3s !important;
+}
+
+.form-row input[type="text"]:focus,
+.form-row input[type="password"]:focus {
+    outline: none !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.submit-row {
+    text-align: center !important;
+    margin-top: 30px !important;
+}
+
+.submit-row input[type="submit"] {
+    background: linear-gradient(135deg, #3b82f6, #1e40af) !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 30px !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+}
+
+.submit-row input[type="submit"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3) !important;
+}
+
+.errornote {
+    background: #fee2e2 !important;
+    border: 1px solid #fecaca !important;
+    color: #dc2626 !important;
+    padding: 12px !important;
+    border-radius: 8px !important;
+    margin-bottom: 20px !important;
+}
+
+.password-reset-link {
+    text-align: center !important;
+    margin-top: 15px !important;
+}
+
+.password-reset-link a {
+    color: #3b82f6 !important;
+    text-decoration: none !important;
+}
+
+.password-reset-link a:hover {
+    text-decoration: underline !important;
+}
+
+/* Hide default Django admin elements */
+#site-name, #user-tools, #nav-sidebar, #header, #breadcrumbs, .module h2, .module caption, #nav-global {
+    display: none !important;
+}
+
+#content {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#container {
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+</style>
+{% endblock %}
+
+{% block bodyclass %}admin-login{% endblock %}
+
+{% block usertools %}{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block nav-breadcrumbs %}{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <div class="login-container">
+        <div class="text-center mb-6">
+            <i class="fas fa-user-shield text-6xl text-blue-600 mb-2 drop-shadow-lg"></i>
+            <h1 class="text-3xl font-bold text-gray-800">Admin Login</h1>
+            <p class="text-gray-600">Access the Django administration</p>
+        </div>
+
+        {% if form.errors and not form.non_field_errors %}
+            <p class="errornote">
+                {% if form.errors.items|length == 1 %}{% trans "Please correct the error below." %}{% else %}{% trans "Please correct the errors below." %}{% endif %}
+            </p>
+        {% endif %}
+
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <p class="errornote">{{ error }}</p>
+            {% endfor %}
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <p class="errornote">
+                {% blocktrans trimmed %}
+                    You are authenticated as {{ username }}, but are not authorized to
+                    access this page. Would you like to login to a different account?
+                {% endblocktrans %}
+            </p>
+        {% endif %}
+
+        <form action="" method="post" id="login-form">
+            {% csrf_token %}
+            <div class="form-row">
+                {{ form.username.errors }}
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {% if form.username.help_text %}
+                    <div class="help">{{ form.username.help_text }}</div>
+                {% endif %}
+            </div>
+            <div class="form-row admin-password-container">
+                {{ form.password.errors }}
+                {{ form.password.label_tag }}
+                {{ form.password }}
+                <button type="button" class="admin-password-toggle" id="password-toggle" aria-label="Toggle password visibility">
+                    <i class="fas fa-eye" id="password-icon"></i>
+                </button>
+                {% if form.password.help_text %}
+                    <div class="help">{{ form.password.help_text }}</div>
+                {% endif %}
+            </div>
+            {% url 'admin_password_reset' as password_reset_url %}
+            {% if password_reset_url %}
+                <div class="password-reset-link">
+                    <a href="{{ password_reset_url }}">{% trans 'Forgotten your password or username?' %}</a>
+                </div>
+            {% endif %}
+            <div class="submit-row">
+                <input type="submit" value="{% trans 'Log in' %}">
+                <input type="hidden" name="next" value="{{ next }}">
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Password visibility toggle for admin login
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordField = document.getElementById('id_password');
+    const toggleButton = document.getElementById('password-toggle');
+    const toggleIcon = document.getElementById('password-icon');
+
+    if (passwordField && toggleButton && toggleIcon) {
+        toggleButton.addEventListener('click', function() {
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

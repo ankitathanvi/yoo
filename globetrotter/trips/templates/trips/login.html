@@ -1,0 +1,315 @@
+{% extends 'trips/base.html' %}
+{% block title %}Login - GlobeTrotter{% endblock %}
+{% block content %}
+<style>
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+.login-container {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #1e40af, #3b82f6);
+    opacity: 0.8;
+}
+
+.login-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+}
+
+/* Snowfall Animation */
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: #fff;
+    font-size: 1em;
+    font-family: Arial, sans-serif;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    user-select: none;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+.snowflake:nth-child(odd) {
+    animation-duration: 10s;
+    animation-delay: -5s;
+}
+
+.snowflake:nth-child(even) {
+    animation-duration: 15s;
+    animation-delay: -10s;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Multiple snowflake sizes */
+.snowflake:nth-child(3n) {
+    font-size: 0.8em;
+    animation-duration: 12s;
+}
+
+.snowflake:nth-child(4n) {
+    font-size: 1.2em;
+    animation-duration: 18s;
+}
+
+.snowflake:nth-child(5n) {
+    font-size: 0.6em;
+    animation-duration: 8s;
+}
+
+/* Winter-themed form styling */
+.login-container input[type="text"],
+.login-container input[type="password"] {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+}
+
+.login-container input[type="text"]:focus,
+.login-container input[type="password"]:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    background: rgba(255, 255, 255, 1);
+}
+
+.login-container button[type="submit"] {
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-container button[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.login-container button[type="submit"]:hover::before {
+    left: 100%;
+}
+
+/* Frost effect */
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #1e40af, #3b82f6);
+    opacity: 0.8;
+}
+
+.login-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+    .max-w-md {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .text-3xl {
+        font-size: 1.5rem;
+    }
+    
+    .text-4xl {
+        font-size: 2rem;
+    }
+}
+
+/* Loading state for button */
+.login-container button[type="submit"]:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.login-container button[type="submit"]:disabled::before {
+    display: none;
+}
+</style>
+
+<!-- Snowflakes -->
+<div class="snowflakes">
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+</div>
+
+<script>
+// Randomly position snowflakes
+document.addEventListener('DOMContentLoaded', function() {
+    const snowflakes = document.querySelectorAll('.snowflake');
+    snowflakes.forEach((flake, index) => {
+        const randomX = Math.random() * 100; // Random horizontal position
+        const randomDelay = Math.random() * 20; // Random animation delay
+        flake.style.left = randomX + 'vw';
+        flake.style.animationDelay = randomDelay + 's';
+    });
+});
+</script>
+<div class="max-w-md mx-auto bg-white p-8 rounded-xl shadow-2xl border border-gray-200 login-container animate__animated animate__fadeInUp">
+    <div class="text-center mb-6">
+        <i class="fas fa-snowflake text-4xl text-blue-600 mb-2 animate-pulse"></i>
+        <h2 class="text-3xl font-bold text-gray-800">Welcome Back</h2>
+        <p class="text-gray-600">Sign in to your winter adventure</p>
+    </div>
+    <form method="post" class="space-y-4" onsubmit="showLoading(this)">
+        {% csrf_token %}
+        {% if form.errors %}
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                <strong>Please correct the errors below.</strong>
+            </div>
+        {% endif %}
+        <div>
+            <label class="block text-gray-700 font-medium mb-1">Username</label>
+            {{ form.username }}
+        </div>
+        <div>
+            <label class="block text-gray-700 font-medium mb-1">Password</label>
+            <div class="relative">
+                {{ form.password }}
+                <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center" onclick="togglePassword('id_password')">
+                    <i id="eye-icon-password" class="fas fa-eye text-gray-400 hover:text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+        <div class="flex items-center justify-between">
+            <label class="flex items-center">
+                <input type="checkbox" name="remember" class="mr-2 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                <span class="text-sm text-gray-600">Remember me</span>
+            </label>
+            <a href="#" class="text-sm text-blue-600 hover:text-blue-800">Forgot password?</a>
+        </div>
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 transform hover:scale-105">
+            <i class="fas fa-sign-in-alt mr-2"></i>Login
+        </button>
+    </form>
+    <p class="mt-6 text-center text-gray-600">
+        Don't have an account? 
+        <a href="{% url 'signup' %}" class="text-blue-600 hover:text-blue-800 font-medium">Sign up here</a>
+    </p>
+</div>
+<script>
+function togglePassword(fieldId) {
+    const field = document.getElementById(fieldId);
+    const icon = document.getElementById('eye-icon-' + fieldId.split('_').pop());
+    if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        field.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+function showLoading(form) {
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Logging in...';
+}</script>
+{% endblock %}

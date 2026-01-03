@@ -1,0 +1,61 @@
+{% extends 'trips/base.html' %}
+{% block title %}{{ trip.name }} - GlobeTrotter{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white p-8 rounded-xl shadow-2xl border border-gray-200 mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">{{ trip.name }}</h1>
+                <p class="text-xl text-gray-600"><i class="fas fa-calendar-alt mr-2"></i>{{ trip.start_date }} - {{ trip.end_date }}</p>
+            </div>
+            <div class="flex space-x-3">
+                <a href="{% url 'itinerary_builder' trip.id %}" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                    <i class="fas fa-edit mr-2"></i>Edit Itinerary
+                </a>
+                <a href="{% url 'trip_budget' trip.id %}" class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                    <i class="fas fa-rupee-sign mr-2"></i>View Budget
+                </a>
+                <a href="{% url 'public_trip' trip.public_id %}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                    <i class="fas fa-share mr-2"></i>Share Trip
+                </a>
+                <a href="{% url 'delete_trip' trip.id %}" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300" onclick="return confirm('Are you sure you want to delete this trip?')">
+                    <i class="fas fa-trash mr-2"></i>Delete Trip
+                </a>
+            </div>
+        </div>
+        <p class="text-gray-700 mb-6">{{ trip.description|default:"No description provided." }}</p>
+    </div>
+    
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">Itinerary</h2>
+    {% for stop in stops %}
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 mb-6">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-map-marker-alt text-2xl text-red-500 mr-3"></i>
+                <h3 class="text-2xl font-semibold text-gray-800">{{ stop.city }}, {{ stop.country }}</h3>
+            </div>
+            <p class="text-gray-600 mb-4"><i class="fas fa-calendar-day mr-2"></i>{{ stop.arrival_date }} - {{ stop.departure_date }}</p>
+            <h4 class="text-xl font-semibold text-gray-700 mb-3">Activities</h4>
+            <ul class="space-y-2">
+                {% for activity in stop.activities.all %}
+                    <li class="flex items-center bg-gray-50 p-3 rounded-lg">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        <span class="font-medium">{{ activity.name }}</span>
+                        <span class="ml-auto text-gray-600">- ₹{{ activity.cost }} ({{ activity.get_category_display }})</span>
+                    </li>
+                {% empty %}
+                    <li class="text-gray-500 italic">No activities planned yet</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% empty %}
+        <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 text-center">
+            <i class="fas fa-route text-6xl text-gray-300 mb-4"></i>
+            <h3 class="text-2xl font-semibold text-gray-600 mb-2">No stops added yet</h3>
+            <p class="text-gray-500 mb-4">Start building your itinerary!</p>
+            <a href="{% url 'itinerary_builder' trip.id %}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 inline-block">
+                <i class="fas fa-plus mr-2"></i>Add Stops
+            </a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

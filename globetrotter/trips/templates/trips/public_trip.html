@@ -1,0 +1,47 @@
+{% extends 'trips/base.html' %}
+{% block title %}{{ trip.name }} - GlobeTrotter{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white p-8 rounded-xl shadow-2xl border border-gray-200 mb-8">
+        <div class="text-center mb-6">
+            <i class="fas fa-share-alt text-4xl text-blue-600 mb-2"></i>
+            <h1 class="text-4xl font-bold text-gray-800">{{ trip.name }}</h1>
+            <p class="text-xl text-gray-600">{{ trip.start_date }} - {{ trip.end_date }}</p>
+        </div>
+        <p class="text-gray-700 text-center">{{ trip.description|default:"An amazing trip itinerary shared with you." }}</p>
+        <div class="text-center mt-6">
+            <button onclick="navigator.share({title: '{{ trip.name }}', url: window.location.href})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                <i class="fas fa-share mr-2"></i>Share This Trip
+            </button>
+        </div>
+    </div>
+    
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">Itinerary</h2>
+    {% for stop in stops %}
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 mb-6">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-map-marker-alt text-2xl text-red-500 mr-3"></i>
+                <h3 class="text-2xl font-semibold text-gray-800">{{ stop.city }}, {{ stop.country }}</h3>
+            </div>
+            <p class="text-gray-600 mb-4"><i class="fas fa-calendar-day mr-2"></i>{{ stop.arrival_date }} - {{ stop.departure_date }}</p>
+            <h4 class="text-xl font-semibold text-gray-700 mb-3">Activities</h4>
+            <ul class="space-y-2">
+                {% for activity in stop.activities.all %}
+                    <li class="flex items-center bg-gray-50 p-3 rounded-lg">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        <span class="font-medium">{{ activity.name }}</span>
+                        <span class="ml-auto text-gray-600">- ₹{{ activity.cost }} ({{ activity.get_category_display }})</span>
+                    </li>
+                {% empty %}
+                    <li class="text-gray-500 italic">No activities planned</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% empty %}
+        <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 text-center">
+            <i class="fas fa-route text-6xl text-gray-300 mb-4"></i>
+            <h3 class="text-2xl font-semibold text-gray-600 mb-2">No itinerary details available</h3>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
